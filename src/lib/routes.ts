@@ -32,7 +32,7 @@ export const SCREENS: Record<string, ScreenDef> = {
     neighbours: {
       left: { href: "/gallery", label: "GALLERY" },
       right: { href: "/immersion", label: "IMMERSION" },
-      bottom: { href: "/misc", label: "MORE" },
+      bottom: { href: "/misc", label: "MISC" },
     },
   },
   "/gallery": { title: "Gallery", neighbours: { right: HOME } },

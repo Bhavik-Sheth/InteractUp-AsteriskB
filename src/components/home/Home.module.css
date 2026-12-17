@@ -1,37 +1,35 @@
-.notch{position:absolute;left:50%;top:-3px;width:270px;height:76px;margin-left:-135px;box-sizing:border-box;border:3px solid var(--ink);border-top:0;border-radius:0 0 var(--radius-notch) var(--radius-notch);background:var(--paper);box-shadow:var(--shadow-notch);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);z-index:3}
-.word{font-family:var(--font-display);font-size:22px;line-height:1}
-.word sup{font-size:12px;vertical-align:top;line-height:1}
-.tag{font-size:10px;font-weight:700;letter-spacing:2px}
-.topbar{position:relative;display:flex;align-items:center;height:44px;flex:0 0 44px;gap:8px}
-.np{display:inline-flex;align-items:center;height:40px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;font-size:13px;font-weight:500;color:var(--ink);background:rgba(255,255,255,.45);text-decoration:none}
-.np:hover{background:var(--ink);color:#fff}
-.watch{position:absolute;right:14px;top:10px;z-index:5}
-/* Sizes scale with the screen height (cqh = 1% of the Stage content box) so nothing overlaps on short windows. */
-.main{position:relative;flex:1;display:flex;gap:22px;min-height:0;--card-closed:clamp(44px,7.5cqh,66px);--card-open:clamp(112px,19cqh,170px)}
-.rail{flex:0 0 14px;display:flex;flex-direction:column;gap:6px;padding:4px 0}
-.seg{flex:1;border:2px solid var(--ink);border-radius:8px;background:var(--lime)}
-.segOn{background:var(--ink)}
-.center{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(14px,3cqh,26px)}
-.head{position:relative}
-.h1{margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(36px,7.2cqh,60px);line-height:.92;color:var(--ink);text-transform:uppercase}
-.h1 span{color:var(--orange)}
-.stack{display:flex;flex-direction:column}
-.card{position:relative;box-sizing:border-box;border:3px solid var(--ink);border-radius:22px;padding:0 24px;overflow:hidden;transition:height .25s;box-shadow:var(--shadow-hard)}
-.cardBtn{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;width:100%;height:var(--card-closed);cursor:pointer}
-.cardBtn:focus-visible{outline:3px solid var(--orange);outline-offset:-6px}
-.cardLeft{display:flex;align-items:center;gap:16px}
-.num{font-family:var(--font-display);font-size:14px;opacity:.85}
-.title{font-family:var(--font-display);font-size:21px;line-height:1;text-transform:uppercase}
-.mark{font-family:var(--font-display);font-size:20px}
-.cardBody{padding:0 0 14px 48px;font-size:clamp(14px,2cqh,17px);line-height:1.35;font-weight:500;max-width:520px}
-.kpiCol{flex:0 0 280px;display:flex;flex-direction:column;justify-content:flex-end;min-height:0;padding-bottom:6px}
-.kpiBox{position:relative;height:clamp(180px,34cqh,300px);display:flex;align-items:center;justify-content:center}
-.diamond{all:unset;cursor:pointer;width:clamp(116px,21cqh,184px);height:clamp(116px,21cqh,184px);box-sizing:border-box;border:3px solid var(--ink);background:var(--paper-raised);transform:rotate(45deg);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-hard-lg)}
-.diamond:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
-.kpiText{transform:rotate(-45deg);text-align:center;color:var(--ink)}
-.kpiV{display:block;font-family:var(--font-display);font-size:clamp(24px,4cqh,34px);line-height:1}
-.kpiL{display:block;font-size:12px;font-weight:700;letter-spacing:1.5px;margin-top:4px}
-.footer{position:relative;flex:0 0 44px;margin:auto -26px -22px;background:var(--ink);display:flex;align-items:center;justify-content:space-around;font-family:var(--font-display);font-size:16px;letter-spacing:1px;color:#fff}
-.footer a{color:#fff;text-decoration:none}
-.footer a:hover{text-decoration:underline}
-.lime{color:var(--lime)}
+/*
+  Home is a 1:1 replica of the reference dashboard (docs/reference/dashboard-dark.png),
+  with the smartwatch in the video card's slot.
+  Every block is placed at the reference's position, as a percentage of the screen
+  (the reference screen measured 1176 × 753), so the composition holds at any size.
+*/
+.page { position: absolute; inset: 0; }
+.page > * { position: absolute; }
+
+.top { left: 2.4%; right: 2.6%; top: 2.6%; height: 4.6%; }
+.eyebrow { left: 12%; top: 13.4%; display: flex; align-items: center; gap: 8px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: var(--glow-sm); }
+
+.hero { left: 12%; top: 17.4%; width: 57.7%; height: 30%; }
+/* "Stacked cards": the edge of a second card shows just above the hero. */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 1.2%;
+  right: 1.2%;
+  height: 30px;
+  border: var(--panel-line-w) solid var(--line-strong);
+  border-radius: var(--radius-panel);
+  background: var(--surface-2);
+}
+.hero > * { position: relative; z-index: 1; }
+
+.tracks { left: 12%; top: 49.4%; width: 57.7%; height: 16.3%; }
+.comps { left: 12%; top: 67.9%; width: 28.2%; height: 22.2%; }
+.proms { left: 41.5%; top: 67.9%; width: 28.2%; height: 22.2%; }
+
+/* The rhombus overlaps the hero's right edge, as in the reference. */
+.kpi { left: 79%; top: 31.9%; height: 37%; aspect-ratio: 1; transform: translate(-50%, -50%); z-index: 2; }
+.watch { left: 71%; top: 53.3%; width: 17%; height: 36.8%; }

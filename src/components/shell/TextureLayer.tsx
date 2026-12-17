@@ -1,5 +1,5 @@
 // Sparse grey grain over the whole stage: specks and smudges, never a flat overlay.
-export default function TextureLayer({ opacity = 0.5 }: { opacity?: number }) {
+export default function TextureLayer({ opacity = "var(--grain-opacity)" }: { opacity?: number | string }) {
   return (
     <div
       aria-hidden="true"

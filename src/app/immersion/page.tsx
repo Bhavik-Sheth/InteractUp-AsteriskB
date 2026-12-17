@@ -4,7 +4,7 @@ import ImmersionView from "@/components/immersion/ImmersionView";
 export default function ImmersionPage() {
   return (
     <>
-      <ScreenHeader />
+      <ScreenHeader eyebrow="03 / IMMERSION" />
       <ImmersionView />
     </>
   );

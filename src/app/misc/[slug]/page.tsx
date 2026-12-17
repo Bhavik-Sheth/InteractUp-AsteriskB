@@ -30,8 +30,8 @@ export default async function MiscSection({ params }: PageProps<"/misc/[slug]">)
   if (idx < 0 || !sec) notFound();
   return (
     <>
-      <ScreenHeader />
-      <SectionLayout num={String(idx + 1).padStart(2, "0")} title={sec.title} line={sec.line}>
+      <ScreenHeader eyebrow={`MORE / ${String(idx + 1).padStart(2, "0")}`} />
+      <SectionLayout title={sec.title} line={sec.line}>
         <sec.Body />
       </SectionLayout>
     </>

@@ -1,4 +1,6 @@
 .stage {
+  --band: 14px; /* Thickness of the deep bezel around the screen: the click target for navigation. */
+
   position: relative;
   width: 100%;
   height: 100vh;
@@ -6,73 +8,72 @@
   min-width: 960px;
   min-height: 560px;
   overflow: hidden;
-  background: var(--stage);
+  background: var(--bg);
 }
 
-/* Bezel: the darker lower plate. It fills the window; the paper screen sits on it. */
-.bezel {
+/* Frame: the deep bezel plate that fills the window; the screen sits on top of it. */
+.frame {
   position: absolute;
   inset: 0;
-  background: linear-gradient(145deg, var(--bezel-light) 0%, var(--bezel-mid) 55%, var(--bezel-dark) 100%);
-  box-shadow: var(--shadow-plate);
-  z-index: 2;
+  background: linear-gradient(145deg, var(--bezel-a) 0%, var(--bezel-b) 55%, var(--bezel-c) 100%);
 }
 
-.corner {
-  position: absolute;
-  width: 42px;
-  height: 3px;
-  background: var(--ink);
-}
-.tl { left: 4px; top: 23px; transform: rotate(45deg); }
-.tr { right: 4px; top: 23px; transform: rotate(-45deg); }
-.bl { left: 4px; bottom: 23px; transform: rotate(-45deg); }
-.br { right: 4px; bottom: 23px; transform: rotate(45deg); }
-
-/* Screen: the paper plane on top of the bezel. */
+/* Screen: where pages render. */
 .screen {
   position: absolute;
-  inset: var(--space-6);
-  border: var(--border-heavy) solid var(--ink);
-  border-radius: var(--radius-screen);
-  background: var(--paper);
-  box-shadow: var(--shadow-screen);
+  inset: var(--band);
+  border: var(--frame-line-w) solid var(--frame-line);
+  border-radius: 28px;
+  background: var(--screen-bg);
+  box-shadow: var(--screen-shadow);
   overflow: hidden;
 }
 
 .grid {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(21, 21, 21, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(21, 21, 21, 0.06) 1px, transparent 1px);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 56px 56px;
+  opacity: var(--grid-opacity);
   pointer-events: none;
 }
 
-/* Page content: a flex column with the standard screen padding. */
+/*
+  Page content: a flex column and a size container (use cqh/cqw to scale).
+  Where a side/bottom notch exists the padding grows so the body stays clear of it.
+  --pad-l / --pad-r: the actual side padding, for rows (like a top bar) that want to
+  reach back out to the screen edge with negative margins.
+*/
 .content {
+  --pad-l: 24px;
+  --pad-r: 24px;
+  --pad-b: 22px;
+  --side-gutter: 0px;
   position: absolute;
   inset: 0;
-  padding: var(--space-4) var(--space-5);
+  padding: 20px var(--pad-r) var(--pad-b) var(--pad-l);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  /* Pages can size themselves to the screen with cqh/cqw units. */
   container-type: size;
 }
+
+.content[data-notch-left] { --pad-l: 140px; }
+.content[data-notch-right] { --pad-r: 140px; }
+.content[data-notch-bottom] { --pad-b: 58px; }
 
 .in_left { animation: fromLeft 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .in_right { animation: fromRight 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .in_bottom { animation: fromBottom 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .in_top { animation: fromTop 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-/* Moving "left" means the new screen was to the left, so it enters from the left. */
-@keyframes fromLeft { from { transform: translateX(-40%); opacity: 0; } }
-@keyframes fromRight { from { transform: translateX(40%); opacity: 0; } }
-@keyframes fromBottom { from { transform: translateY(40%); opacity: 0; } }
-@keyframes fromTop { from { transform: translateY(-40%); opacity: 0; } }
+@keyframes fromLeft { from { transform: translateX(-30%); opacity: 0; } }
+@keyframes fromRight { from { transform: translateX(30%); opacity: 0; } }
+@keyframes fromBottom { from { transform: translateY(30%); opacity: 0; } }
+@keyframes fromTop { from { transform: translateY(-30%); opacity: 0; } }
 
-/* Edge strips: the exposed bezel around the screen. Clicking one moves that way. */
+/* Clickable bezel edges. Hovering one deepens it and shows where it leads. */
 .edge {
   all: unset;
   position: absolute;
@@ -83,25 +84,24 @@
   cursor: pointer;
   transition: background 0.15s;
 }
-.edge_left { left: 0; top: var(--space-6); bottom: var(--space-6); width: var(--space-6); }
-.edge_right { right: 0; top: var(--space-6); bottom: var(--space-6); width: var(--space-6); }
-.edge_top { top: 0; left: var(--space-6); right: var(--space-6); height: var(--space-6); }
-.edge_bottom { bottom: 0; left: var(--space-6); right: var(--space-6); height: var(--space-6); }
+.edge_left { left: 0; top: var(--band); bottom: var(--band); width: var(--band); }
+.edge_right { right: 0; top: var(--band); bottom: var(--band); width: var(--band); }
+.edge_top { top: 0; left: var(--band); right: var(--band); height: var(--band); }
+.edge_bottom { bottom: 0; left: var(--band); right: var(--band); height: var(--band); }
 
 .edge:hover,
 .edge:focus-visible {
-  background: rgba(21, 21, 21, 0.07);
+  background: var(--edge-hover);
 }
 .edge:focus-visible {
-  outline: 3px solid var(--orange);
-  outline-offset: -3px;
+  outline: 2px solid var(--hot);
+  outline-offset: -2px;
 }
 
-/* Hint label, only visible while hovering/focusing the edge. */
 .edgeLabel {
   font: var(--text-eyebrow);
   letter-spacing: 2px;
-  color: var(--ink);
+  color: var(--edge-label);
   white-space: nowrap;
   opacity: 0;
   transition: opacity 0.15s;
@@ -113,3 +113,61 @@
 }
 .edge_left .edgeLabel { writing-mode: vertical-rl; transform: rotate(180deg); }
 .edge_right .edgeLabel { writing-mode: vertical-rl; }
+
+.logoBox { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.logo {
+  display: inline-flex;
+  align-items: flex-start;
+  font: 700 30px/1 var(--font-display);
+  letter-spacing: 0.5px;
+  color: var(--text);
+}
+.logoUp { color: var(--logo-accent); }
+.logoStar {
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  margin-top: -4px;
+  fill: none;
+  stroke: var(--logo-accent);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+/* Navigation doors inside the notches. */
+.door {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  font: 600 15px/1 var(--font-display);
+  letter-spacing: 1px;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.door:hover,
+.door:focus-visible {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.doorLabel { text-transform: uppercase; }
+.bottomRow { display: flex; align-items: center; gap: 10px; padding: 0 8px; width: 100%; }
+.quick { display: flex; gap: 6px; overflow: hidden; }
+.quickPill {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  font: 500 11px/1 var(--font-mono);
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.quickPill:hover { border-color: var(--accent); color: var(--text); }

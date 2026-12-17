@@ -29,9 +29,9 @@ export default function MindNutrients() {
 
   return (
     <>
-      <div className={s.grid3}>
+      <div className={s.steps}>
         {MIND_NUTRIENTS.how.map((h, i) => (
-          <div key={h.t} className={`${s.panel} ${s.stepRow}`}>
+          <div key={h.t} className={s.stepRow}>
             <span className={s.bigNum}>{i + 1}</span>
             <div>
               <h3 className={s.h3}>{h.t}</h3>
@@ -40,18 +40,21 @@ export default function MindNutrients() {
           </div>
         ))}
       </div>
-      <div className={`${s.panel} ${s.lime}`}>
-        <div className="eyebrow">Teach timer demo / 10 minutes</div>
+      <div className={`panel ${s.pad}`}>
+        <div className="eyebrow-accent">Teach timer demo / 10 minutes</div>
         <div className={s.timer} role="timer" aria-live="off">
           {mm}:{ss}
         </div>
+        <div className={s.bar}>
+          <div className={s.barFill} style={{ width: `${((TOTAL - left) / TOTAL) * 100}%` }} />
+        </div>
         <div className={s.timerBtns}>
-          <button type="button" className="btn btn--ink" disabled={left === 0} onClick={() => setRunning((r) => !r)}>
+          <button type="button" className="btn" disabled={left === 0} onClick={() => setRunning((r) => !r)}>
             {running ? "Pause" : left === TOTAL ? "Start" : "Resume"}
           </button>
           <button
             type="button"
-            className="btn btn--paper"
+            className="btn btn--ghost"
             onClick={() => {
               setRunning(false);
               setLeft(TOTAL);

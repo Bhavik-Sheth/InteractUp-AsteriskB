@@ -26,15 +26,24 @@ export default async function WatchApp({ params }: PageProps<"/watch/[app]">) {
   const last = words.pop();
   return (
     <>
-      <ScreenHeader />
-      <div style={{ flex: 1, minHeight: 0, display: "grid", gridTemplateColumns: "330px 1fr", gap: 28 }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 18, paddingTop: 8 }}>
-          <h1 style={{ margin: 0, font: "400 42px/0.95 var(--font-display)", textTransform: "uppercase", overflowWrap: "anywhere" }}>
-            {words.join(" ")} <span className="text-orange">{last}</span>
+      <ScreenHeader eyebrow={`WATCH / ${s.title.toUpperCase()}`} />
+      <div style={{ flex: 1, minHeight: 0, display: "grid", gridTemplateColumns: "clamp(260px, 30cqw, 400px) 1fr", gap: "clamp(20px, 3cqw, 40px)" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 16, paddingTop: 8 }}>
+          <h1
+            style={{
+              margin: 0,
+              font: "400 clamp(30px, 6.5cqh, 52px)/0.98 var(--font-display)",
+              textTransform: "uppercase",
+              overflowWrap: "anywhere",
+              color: "var(--headline-1)",
+            }}
+          >
+            {words.length > 0 && <>{words.join(" ")} </>}
+            <span style={{ color: "var(--headline-2)" }}>{last}</span>
           </h1>
-          <p className="body" style={{ margin: 0 }}>{DESCRIPTIONS[s.slug]}</p>
+          <p className="body dim" style={{ margin: 0 }}>{DESCRIPTIONS[s.slug]}</p>
         </div>
-        <div className="scroll-y" style={{ padding: "4px 10px 10px 4px" }}>
+        <div className="scroll-y" style={{ padding: "4px 10px 10px 4px", minHeight: 0 }}>
           <WatchFullApp slug={s.slug} />
         </div>
       </div>

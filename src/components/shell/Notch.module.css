@@ -1,0 +1,39 @@
+/*
+  Placement: the notch's flat (bezel) side sits PAD (16px) beyond the centre of the
+  screen's border line, so its outline meets the screen outline exactly.
+  --edge = distance from the frame edge to the centre of the screen border.
+*/
+.notch {
+  --edge: calc(var(--band) + var(--frame-line-w) / 2);
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+.top { top: calc(var(--edge) - 16px); left: 50%; transform: translateX(-50%); }
+.bottom { bottom: calc(var(--edge) - 16px); left: 50%; transform: translateX(-50%); }
+.left { left: calc(var(--edge) - 16px); top: 50%; transform: translateY(-50%); }
+.right { right: calc(var(--edge) - 16px); top: 50%; transform: translateY(-50%); }
+
+.shape {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.fill {
+  fill: var(--notch-bg);
+}
+.line {
+  fill: none;
+  stroke: var(--frame-line);
+  stroke-width: var(--frame-line-w);
+  stroke-linecap: round;
+  filter: var(--notch-glow);
+}
+
+.inner {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}

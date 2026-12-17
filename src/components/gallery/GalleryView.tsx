@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { GALLERY, GALLERY_FILTERS } from "@/lib/content";
-import { Asterisk, Tape } from "@/components/shell/Doodles";
 import styles from "./Gallery.module.css";
 
 type Photo = (typeof GALLERY)[number];
@@ -11,7 +10,7 @@ const MAX_SLOTS = 6;
 
 function PhotoFill({ photo, sizes }: { photo: Photo; sizes: string }) {
   if (!photo.src) return null;
-  return <Image src={photo.src} alt={photo.title} fill sizes={sizes} style={{ objectFit: "cover", filter: "grayscale(1)" }} />;
+  return <Image src={photo.src} alt={photo.title} fill sizes={sizes} style={{ objectFit: "cover", filter: "var(--photo-filter)" }} />;
 }
 
 export default function GalleryView() {
@@ -45,11 +44,10 @@ export default function GalleryView() {
     <>
       <div className={styles.titleRow}>
         <h1 className={styles.title}>
-          Gallery<span className="text-orange">.</span>
+          Gallery<span className={styles.dot}>.</span>
         </h1>
         <div className={styles.blurb}>
-          <Asterisk />
-          <span>Moments from the network. Drop your photos into the frames.</span>
+          Moments from the network. Drop your photos into the frames.
         </div>
       </div>
 
@@ -59,7 +57,7 @@ export default function GalleryView() {
             key={f}
             type="button"
             aria-pressed={f === filter}
-            className={`${styles.pill} ${f === filter ? styles.pillActive : ""}`}
+            className={`pill ${f === filter ? styles.pillActive : ""}`}
             onClick={() => setFilter(f)}
           >
             {f}
@@ -80,35 +78,34 @@ export default function GalleryView() {
             >
               <PhotoFill photo={p} sizes="500px" />
               <span className={styles.label}>
-                <span className={styles.cat}>{p.cat}</span>
+                <span className={`chip ${styles.cat}`}>{p.cat}</span>
                 <span className={styles.name}>{p.title}</span>
               </span>
             </button>
           ))}
           {n === 0 && <div className={styles.empty}>No photos yet.</div>}
         </div>
-        <Tape rotate={-8} style={{ left: 380, top: -12 }} />
-        <Tape rotate={6} style={{ right: 210, bottom: -10 }} />
+
       </div>
 
       {current && (
         <div className={styles.overlay} role="dialog" aria-modal="true" aria-label={current.title} onClick={() => setOpen(null)}>
-          <button type="button" className={styles.nav} aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); step(-1); }}>
+          <button type="button" className="btn btn--ghost" aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); step(-1); }}>
             ←
           </button>
-          <div className={styles.frame} onClick={(e) => e.stopPropagation()}>
-            <button type="button" className={styles.close} aria-label="Close" onClick={() => setOpen(null)}>
+          <div className={`panel ${styles.frame}`} onClick={(e) => e.stopPropagation()}>
+            <button type="button" className={`btn btn--ghost ${styles.close}`} aria-label="Close" onClick={() => setOpen(null)}>
               ×
             </button>
             <div className={styles.photo}>
               {current.src ? <PhotoFill photo={current} sizes="760px" /> : <span>Photo {String(current.id).padStart(2, "0")}</span>}
             </div>
             <div className={styles.caption}>
-              <span className={styles.cat} style={{ color: "var(--orange)" }}>{current.cat}</span>
+              <span className="eyebrow-accent">{current.cat}</span>
               <span className={styles.captionTitle}>{current.title}</span>
             </div>
           </div>
-          <button type="button" className={styles.nav} aria-label="Next photo" onClick={(e) => { e.stopPropagation(); step(1); }}>
+          <button type="button" className="btn btn--ghost" aria-label="Next photo" onClick={(e) => { e.stopPropagation(); step(1); }}>
             →
           </button>
         </div>

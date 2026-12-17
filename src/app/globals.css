@@ -1,4 +1,5 @@
 @import "./tokens.css";
+@import "./theme.css";
 
 *,
 *::before,
@@ -10,8 +11,8 @@ html,
 body {
   margin: 0;
   height: 100%;
-  background: var(--stage);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-mono);
 }
 
@@ -55,14 +56,61 @@ p {
 .scroll-y {
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--ink) transparent;
+  scrollbar-color: var(--line-strong) transparent;
 }
 
-.card {
-  border: var(--border-heavy) solid var(--ink);
-  border-radius: var(--radius-card);
-  background: var(--paper-raised);
-  box-shadow: var(--shadow-hard);
+/* Panel: the base container of the dashboard look (both themes). */
+.card,
+.panel {
+  border: var(--panel-line-w) solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
+  color: var(--text);
+}
+
+/* Small rounded pill: nav links, chips, tags. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: var(--panel-line-w) solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text);
+  font: var(--text-body-sm);
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.pill:hover {
+  border-color: var(--accent);
+}
+.pill--accent {
+  border-color: var(--accent);
+  color: var(--accent-text);
+  background: transparent;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  color: var(--text-dim);
+  font: 500 11px/1 var(--font-mono);
+  white-space: nowrap;
+}
+.eyebrow-accent {
+  font: var(--text-eyebrow);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.dim {
+  color: var(--text-dim);
 }
 
 .btn {
@@ -72,38 +120,37 @@ p {
   gap: 8px;
   height: 44px;
   padding: 0 20px;
-  border: var(--border-heavy) solid var(--ink);
+  border: var(--panel-line-w) solid var(--accent);
   border-radius: var(--radius-pill);
-  background: var(--lime);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
   font: var(--text-label);
   letter-spacing: 1px;
   text-transform: uppercase;
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: var(--glow-sm);
   transition: transform 0.1s, box-shadow 0.1s;
 }
 
 .btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--ink);
+  transform: translateY(-1px);
 }
 
 .btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--ink);
+  transform: translateY(1px);
 }
 
-.btn--ink {
-  background: var(--ink);
-  color: var(--white);
-}
-
-.btn--paper {
-  background: var(--paper);
+/* Secondary buttons: outline on the current surface. */
+.btn--ink,
+.btn--paper,
+.btn--ghost {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--line-strong);
+  box-shadow: none;
 }
 
 :focus-visible {
-  outline: 3px solid var(--orange);
+  outline: 2px solid var(--hot);
   outline-offset: 2px;
 }
 

@@ -1,0 +1,40 @@
+.panel { height: 100%; padding: 1.6cqh 14px; display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow: hidden; container-type: size; border-radius: 16px; border: var(--panel-line-w, 1.5px) solid var(--line); }
+.ptop { display: flex; justify-content: space-between; align-items: center; }
+.ptitle { margin: 0; font: 700 clamp(11px, 2.6cqw, 14px)/1.1 var(--font-display); text-transform: uppercase; letter-spacing: 1px; color: var(--accent-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.psub { margin: 0; font: 500 clamp(11px, 3.4cqh, 13px)/1.2 var(--font-mono); color: var(--text-dim); }
+.badge { display: inline-flex; align-items: center; gap: 5px; font: 600 10px var(--font-mono); color: var(--accent-text); border: 1px solid var(--accent); border-radius: var(--radius-pill); padding: 3px 8px; }
+.dotOk { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+.trows { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.trow { flex: 1; min-height: 0; display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); font: 500 12px var(--font-mono); color: var(--text); white-space: nowrap; }
+.trow:first-child { border-top: 0; }
+.trackName { flex: 0 0 28%; overflow: hidden; text-overflow: ellipsis; }
+.trackName b { color: var(--accent-text); font-weight: 500; }
+.bar { flex: 0 0 110px; max-width: 18%; height: 5px; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); box-shadow: var(--glow-sm); border-radius: 3px; }
+.chips { display: flex; gap: 6px; flex: 1 1 0; min-width: 0; overflow: hidden; }
+.count, .trend { display: inline-flex; align-items: center; gap: 5px; flex: none; }
+.count svg, .trend svg { width: 13px; height: 13px; }
+.count { color: var(--text-dim); }
+.count { min-width: 52px; }
+.trend { color: var(--accent-text); }
+
+.rows { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+.row { flex: 1; min-height: 0; max-height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 10px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: var(--radius-row, 10px); font: 500 12px var(--font-mono); color: var(--text); }
+.compInfo { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 11px; color: var(--text-dim); }
+.compInfo strong { color: var(--text); font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta { display: flex; gap: 10px; align-items: center; white-space: nowrap; }
+.meta > span { display: inline-flex; align-items: center; gap: 4px; }
+.meta svg { width: 12px; height: 12px; }
+.avatars { margin-left: auto; display: flex; align-items: center; flex: none; }
+.avatars i { width: 22px; height: 22px; margin-left: -6px; border-radius: 50%; display: grid; place-items: center; font: 700 8px var(--font-mono); font-style: normal; color: var(--text); background: linear-gradient(135deg, var(--surface-3), var(--line-strong)); border: 1.5px solid var(--surface-2); }
+.avatars i:first-child { margin-left: 0; }
+.avatars u { text-decoration: none; width: 22px; height: 22px; margin-left: -4px; border-radius: 50%; display: grid; place-items: center; font-size: 9px; background: var(--surface-3); color: var(--text); border: 1.5px solid var(--surface-2); }
+
+.promLine { flex: 1; min-height: 0; max-height: 56px; display: flex; gap: 8px; align-items: stretch; }
+.promRow { flex: 1; max-height: none; justify-content: space-between; }
+.promName { flex: 1; }
+.signal { display: flex; align-items: flex-end; gap: 2px; height: 16px; }
+.signal i { width: 3px; border-radius: 1px; }
+.go { flex: none; align-self: center; width: 36px; height: 36px; max-height: 100%; aspect-ratio: 1; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 8px; color: var(--text); text-decoration: none; font-size: 14px; }
+.go:hover { border-color: var(--accent); color: var(--accent-text); }

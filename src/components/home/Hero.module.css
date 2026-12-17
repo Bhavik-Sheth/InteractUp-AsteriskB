@@ -1,0 +1,10 @@
+.hero { position: relative; container-type: size; min-height: 0; height: 100%; overflow: hidden; box-shadow: var(--panel-shadow), inset 0 1px 0 var(--accent-soft), 0 -1px 18px var(--accent-soft); }
+.heroText { position: relative; z-index: 2; height: 100%; width: 58%; padding: 5cqh 3cqw; display: flex; flex-direction: column; justify-content: center; gap: 4cqh; min-width: 0; }
+.eyebrow { font: 700 clamp(13px, 6.5cqh, 20px)/1 var(--font-display); text-transform: uppercase; color: var(--accent-text); }
+.headline { margin: 0; font: 700 clamp(26px, min(21cqh, 7.2cqw), 110px)/0.9 var(--font-display); text-transform: uppercase; display: flex; flex-direction: column; white-space: nowrap; }
+.sub { margin: 0; color: var(--text-dim); font: 400 clamp(10px, 4.4cqh, 14px)/1.45 var(--font-mono); }
+.collage { position: absolute; top: 0; right: 0; bottom: 0; width: 55%; overflow: hidden; background: var(--photo-bg); border-radius: 0 var(--radius-panel) var(--radius-panel) 0; z-index: 1; }
+.art { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--text); }
+.sketch { color: var(--text); }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--photo-filter); }
+.fade { position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, var(--surface), transparent); }

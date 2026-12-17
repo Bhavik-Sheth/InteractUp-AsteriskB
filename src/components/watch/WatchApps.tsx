@@ -20,15 +20,19 @@ export function ProfileApp({ full = false }: { full?: boolean }) {
           <div><b>#{t.rank}</b><span>RANK</span></div>
         </div>
       </div>
-      <h3 className={s.h}>Members</h3>
-      <ul className={s.grid}>
-        {t.members.map((m) => (
-          <li key={m.name}><b>{m.name}</b><span>{m.role}</span></li>
-        ))}
-      </ul>
-      <h3 className={s.h}>Badges</h3>
-      <div className={s.chips}>
-        {t.badges.map((b) => <span key={b} className={s.chip}>{b}</span>)}
+      <div className={s.sect}>
+        <h3 className={s.h}>Members</h3>
+        <ul className={s.grid}>
+          {t.members.map((m) => (
+            <li key={m.name}><b>{m.name}</b><span>{m.role}</span></li>
+          ))}
+        </ul>
+      </div>
+      <div className={s.sect}>
+        <h3 className={s.h}>Badges</h3>
+        <div className={s.chips}>
+          {t.badges.map((b) => <span key={b} className={s.chip}>{b}</span>)}
+        </div>
       </div>
     </div>
   );
@@ -83,6 +87,7 @@ export function BoothApp({ full = false }: { full?: boolean }) {
   return (
     <div className={s.app} data-full={full}>
       <div className={`${s.card} ${s.topic}`}>{BOOTH.topics[topic]}</div>
+      <div className={s.boothMid}>
       <div className={s.timerBox} role="timer" aria-label="Speaking timer">
         <svg viewBox="0 0 100 100" aria-hidden="true">
           <circle className={s.track} cx="50" cy="50" r={R} />
@@ -97,6 +102,7 @@ export function BoothApp({ full = false }: { full?: boolean }) {
           <button className={s.btn} onClick={start}>{phase === "done" ? "Again" : "Start"}</button>
         )}
         <button className={s.btn} data-kind="ghost" onClick={shuffle} disabled={phase === "running"}>New topic</button>
+      </div>
       </div>
       {phase === "done" && (
         <div className={s.score}>
@@ -188,7 +194,7 @@ export function StreakApp({ full = false }: { full?: boolean }) {
   return (
     <div className={s.app} data-full>
       <div className={s.streakCols}>
-        <div className={s.app} data-full style={{ gap: 14 }}>
+        <div className={`${s.app} ${s.card}`} data-full style={{ gap: 14 }}>
           <div className={s.streakTop} style={{ justifyContent: "flex-start" }}>
             {ring}
             <div>{info}<div style={{ marginTop: 12 }}>{checkBtn}</div></div>
@@ -196,7 +202,7 @@ export function StreakApp({ full = false }: { full?: boolean }) {
           <h3 className={s.h}>This week</h3>
           {weekRow}
         </div>
-        <div className={s.app} data-full style={{ gap: 14 }}>
+        <div className={`${s.app} ${s.card}`} data-full style={{ gap: 14 }}>
           <h3 className={s.h}>Tier ladder</h3>
           <ul className={s.ladder}>
             {tiers.map((t) => (
@@ -205,10 +211,12 @@ export function StreakApp({ full = false }: { full?: boolean }) {
           </ul>
         </div>
       </div>
-      <h3 className={s.h}>Rules</h3>
-      <ul className={s.rules}>
-        {STREAK.rules.map((r) => <li key={r}>{r}</li>)}
-      </ul>
+      <div className={s.card}>
+        <h3 className={s.h}>Rules</h3>
+        <ul className={s.rules}>
+          {STREAK.rules.map((r) => <li key={r}>{r}</li>)}
+        </ul>
+      </div>
     </div>
   );
 }

@@ -4,7 +4,7 @@ import GalleryView from "@/components/gallery/GalleryView";
 export default function GalleryPage() {
   return (
     <>
-      <ScreenHeader />
+      <ScreenHeader eyebrow="02 / GALLERY" />
       <GalleryView />
     </>
   );

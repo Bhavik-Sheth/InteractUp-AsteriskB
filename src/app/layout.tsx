@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Tektur } from "next/font/google";
 import Stage from "@/components/shell/Stage";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const tektur = Tektur({
@@ -23,7 +24,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${tektur.variable} ${mono.variable}`}>
+    <html lang="en" data-theme="dark" className={`${tektur.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <Stage>{children}</Stage>
       </body>

@@ -7,8 +7,9 @@ import WatchOS from "./WatchOS";
 import { useNow } from "./useNow";
 import styles from "./WatchDial.module.css";
 
-// Home-screen watch (232x204, positioned by the parent). Live hands; click opens the WatchOS overlay.
-export default function WatchDial() {
+// Home-screen watch. Default: fixed 232x204. `fluid`: fills its parent (keeps aspect ratio).
+// Live hands; click opens the WatchOS overlay.
+export default function WatchDial({ fluid = false }: { fluid?: boolean }) {
   const [open, setOpen] = useState(false);
   const now = useNow() ?? new Date(2026, 0, 1, 10, 10, 30); // placeholder time before mount
   const s = now.getSeconds();
@@ -23,7 +24,7 @@ export default function WatchDial() {
   ];
   return (
     <>
-      <button type="button" className={styles.dial} aria-label="Open watch" onClick={() => setOpen(true)}>
+      <button type="button" className={`${styles.dial} ${fluid ? styles.fluid : ""}`} aria-label="Open watch" onClick={() => setOpen(true)}>
         <WatchArt>
           {WATCH_APPS.map((a, i) => (
             <text key={a.slug} className={styles.label} x={pos[i].x} y={pos[i].y}>

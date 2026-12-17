@@ -1,11 +1,11 @@
-.backdrop { position: fixed; inset: 0; z-index: 1000; background: rgba(10, 10, 10, 0.82); display: grid; place-items: center; overflow: hidden; }
+.backdrop { position: fixed; inset: 0; z-index: 1000; background: var(--scrim); display: grid; place-items: center; overflow: hidden; }
 .stage { position: relative; width: 592px; height: 520px; flex: none; outline: none; }
 .crown, .side { position: absolute; background: transparent; border: 0; cursor: pointer; border-radius: 10px; padding: 0; }
 .crown { left: 500px; top: 224px; width: 84px; height: 72px; }
 .side { left: 520px; top: 320px; width: 40px; height: 78px; }
-.crown:hover { background: rgba(212, 255, 31, 0.18); }
-.side:hover { background: rgba(255, 77, 18, 0.18); }
-.crown:focus-visible, .side:focus-visible { outline: 3px solid var(--orange); }
+.crown:hover { background: var(--accent-soft); }
+.side:hover { background: var(--accent-soft); }
+.crown:focus-visible, .side:focus-visible { outline: 3px solid var(--hot); }
 .face { position: absolute; left: 36px; top: 36px; width: 449px; height: 449px; border-radius: 50%; overflow: hidden; color: #fff; font-family: var(--font-mono); }
 .screen { position: absolute; inset: 0; display: grid; place-items: center; animation: pop 0.2s ease-out; }
 @keyframes pop { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
