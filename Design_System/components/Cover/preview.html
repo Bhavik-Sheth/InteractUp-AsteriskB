@@ -1,0 +1,27 @@
+<!-- @dsCard height=300 -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"><style>
+html,body{margin:0}body{background:var(--paper)}
+svg{display:block;width:960px;height:300px}
+.g{fill:var(--paper)}.ink{fill:var(--ink)}.lime{fill:var(--lime)}.org{fill:var(--orange)}.bz{fill:var(--bezel-mid)}
+.r{rx:var(--radius-card)}
+.st{stroke:var(--ink);stroke-width:6}
+.nm{font-family:var(--font-display);font-size:64px;fill:var(--ink)}
+.tg{font-family:var(--font-mono);font-size:14px;font-weight:500;fill:var(--ink);fill-opacity:.7}
+</style></head><body>
+<svg viewBox="0 0 960 300" role="img" aria-label="InteractUp">
+<!-- blocks: ink slab 150x250, lime 250x160, orange 220x130, bezel tint 130x110 (radius-card), staggered, bleeding off top and bottom
+     arrangement: one tall ink slab with a lime field and orange/bezel satellites in a staggered stack
+     pattern: loud poster type, so diagonal stripes at a 22px pitch cut from the lime block
+     steps: 22px pitch (space-4), radius-card 22px throughout -->
+<defs><clipPath id="lc"><rect x="670" y="40" width="250" height="160" rx="22"/></clipPath></defs>
+<rect class="g" width="960" height="300"/>
+<rect class="ink r" x="504" y="-30" width="150" height="250"/>
+<rect class="lime r" x="670" y="40" width="250" height="160"/>
+<g clip-path="url(#lc)"><path class="st" fill="none" d="M650 220L770 100M672 220L792 100M694 220L814 100M716 220L836 100M738 220L858 100M760 220L880 100M782 220L902 100M804 220L924 100M826 220L946 100M848 220L968 100"/></g>
+<rect class="org r" x="560" y="190" width="220" height="130"/>
+<rect class="bz r" x="800" y="210" width="130" height="110"/>
+<text class="nm" x="36" y="232">InteractUp</text>
+<text class="tg" x="38" y="262">No permission. No limits.</text>
+</svg>
+</body></html>

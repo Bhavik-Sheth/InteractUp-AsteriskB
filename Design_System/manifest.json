@@ -1,0 +1,66 @@
+{
+  "manifestVersion": 3,
+  "name": "InteractUp",
+  "namespace": "InteractUp",
+  "files": [
+    "components/Doodles/README.md",
+    "components/FooterStrip/README.md",
+    "components/FrameBezel/README.md",
+    "components/KpiDiamond/README.md",
+    "components/LogoNotch/README.md",
+    "components/NavPill/README.md",
+    "components/StackedCards/README.md",
+    "components/TextureLayer/README.md",
+    "components/WatchDial/README.md",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Doodles",
+      "group": "Brand",
+      "summary": "Small hand-drawn marks that give the screens their punk edge: crown, bolt, asterisk, scribble underline and tape."
+    },
+    {
+      "name": "FooterStrip",
+      "group": "Frame",
+      "summary": "A full-bleed dark strip along the bottom of the screen that states the three-step promise."
+    },
+    {
+      "name": "FrameBezel",
+      "group": "Frame",
+      "summary": "A two-layer frame: a darker bezel plate behind and a lighter screen on top, separated by cast shadow as well as the ink outline."
+    },
+    {
+      "name": "KpiDiamond",
+      "group": "Cards",
+      "summary": "A square rotated 45 degrees that shows one headline number and its label, and cycles to the next stat on tap."
+    },
+    {
+      "name": "LogoNotch",
+      "group": "Frame",
+      "summary": "The wordmark tab that hangs from the top edge of the screen, centred."
+    },
+    {
+      "name": "NavPill",
+      "group": "Navigation",
+      "summary": "Two navigation controls: outlined pills inside the screen, and arrow tabs on the stage beside the frame."
+    },
+    {
+      "name": "StackedCards",
+      "group": "Cards",
+      "summary": "An accordion of overlapping, slightly tilted cards where exactly one card is open at a time."
+    },
+    {
+      "name": "TextureLayer",
+      "group": "Brand",
+      "summary": "A sparse grey grain laid over a whole screen so colour still pops through; it is a texture, never a tint."
+    },
+    {
+      "name": "WatchDial",
+      "group": "Brand",
+      "summary": "A black wrist-watch dial with a chrome bezel and a side crown that doubles as section navigation."
+    }
+  ],
+  "assetGroups": []
+}

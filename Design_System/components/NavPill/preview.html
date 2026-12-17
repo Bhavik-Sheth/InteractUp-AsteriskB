@@ -1,0 +1,16 @@
+<!-- @dsCard group="Navigation" height=150 -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"><style>
+body{margin:0;padding:22px;background:var(--paper);color:var(--ink);font-family:var(--font-mono)}
+.row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+
+.np{display:inline-flex;align-items:center;height:40px;padding:0 14px;border:var(--border-light) solid var(--ink);border-radius:var(--radius-pill);font-size:13px;font-weight:500;color:var(--ink);background:rgba(255,255,255,.45);text-decoration:none}
+.np:hover{background:var(--ink);color:var(--white)}
+.stg{background:var(--stage);padding:20px;border-radius:var(--radius-card);margin-top:16px}
+.tab{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:124px;height:52px;border:2px solid var(--stage-line);border-radius:var(--radius-pill);color:var(--stage-line);font-family:var(--font-display);font-size:14px;letter-spacing:1px;background:var(--stage);text-decoration:none}
+.tab:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style></head><body>
+<div class="row"><a class="np" href="#">Explore</a><a class="np" href="#">Events</a><a class="np" href="#">Community</a></div><div class="stg row"><a class="tab" href="#">← GALLERY</a><a class="tab" href="#">IMMERSION →</a><a class="tab" href="#">MISC ↓</a></div>
+</body></html>

@@ -1,0 +1,15 @@
+<!-- @dsCard group="Brand" height=230 -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"><style>
+body{margin:0;padding:22px;background:var(--paper);color:var(--ink);font-family:var(--font-mono)}
+.row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+
+.demo{position:relative;height:150px;border:var(--border-heavy) solid var(--ink);border-radius:var(--radius-card);overflow:hidden;background:var(--paper)}
+.demo .bar{position:absolute;left:20px;top:40px;width:200px;height:70px;background:var(--lime);border:var(--border-heavy) solid var(--ink);border-radius:var(--radius-card)}
+.demo .bar2{left:260px;background:var(--orange)}
+.tex{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style></head><body>
+<div class="demo"><div class="bar"></div><div class="bar bar2"></div><div class="tex"><svg width="100%" height="100%" aria-hidden="true"><defs><filter id="sp" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0.36  0 0 0 0 0.38  0 0 0 0 0.41  14 0 0 0 -10.4"/></filter><filter id="sm" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="3" seed="21"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.47  0 0 0 0 0.5  9 0 0 0 -6.7"/></filter></defs><rect width="100%" height="100%" filter="url(#sm)" opacity=".45"/><rect width="100%" height="100%" filter="url(#sp)"/></svg></div></div>
+</body></html>

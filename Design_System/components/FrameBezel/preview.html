@@ -1,0 +1,16 @@
+<!-- @dsCard group="Frame" height=330 -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"><style>
+body{margin:0;padding:22px;background:var(--paper);color:var(--ink);font-family:var(--font-mono)}
+.row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+
+.stage{background:var(--stage);padding:30px;border-radius:var(--radius-card)}
+.bez{position:relative;height:230px;box-sizing:border-box;border:var(--border-heavy) solid var(--ink);border-radius:var(--radius-frame);background:linear-gradient(145deg,var(--bezel-light) 0%,var(--bezel-mid) 55%,var(--bezel-dark) 100%);box-shadow:var(--shadow-plate)}
+.d{position:absolute;width:30px;height:3px;background:var(--ink)}
+.tl{left:3px;top:17px;transform:rotate(45deg)}.tr{right:3px;top:17px;transform:rotate(-45deg)}.bl{left:3px;bottom:17px;transform:rotate(-45deg)}.br{right:3px;bottom:17px;transform:rotate(45deg)}
+.screen{position:absolute;inset:24px;box-sizing:border-box;border:var(--border-heavy) solid var(--ink);border-radius:var(--radius-screen);background:var(--paper);box-shadow:var(--shadow-screen);display:flex;align-items:center;justify-content:center}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style></head><body>
+<div class="stage"><div class="bez"><i class="d tl"></i><i class="d tr"></i><i class="d bl"></i><i class="d br"></i><div class="screen"><span class="title">FOREGROUND SCREEN</span></div></div></div>
+</body></html>
