@@ -1,0 +1,15 @@
+.dial {
+  display: block;
+  width: 232px;
+  height: 204px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.dial:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; border-radius: 50%; }
+.label {
+  fill: var(--lime);
+  font: 700 9px var(--font-mono);
+  text-anchor: middle;
+}

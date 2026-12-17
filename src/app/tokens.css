@@ -1,0 +1,96 @@
+/* Design tokens: copied from Design_System/tokens.css (font stacks point at next/font vars). */
+:root, [data-theme="light"] {
+  --ink: #151515; /* Text, all 3px outlines and hard shadows. Reads on paper, paper-raised, lime, orange, tape and bezel-light. */
+  --paper: #fbf8ee; /* The foreground screen surface: the plane that sits on top of the bezel. Ground for ink text. */
+  --paper-raised: #f3f1ea; /* Cards and the KPI diamond when they sit on paper. Ground for ink text. */
+  --white: #ffffff; /* Text on ink and on stage (footer strip, dark cards). Never a surface. */
+  --stage: #1b1b1c; /* The page behind the frame, outside the bezel. Ground for white and stage-line text. */
+  --stage-line: #d9d8d3; /* Outline and label colour of side tabs on stage. 3:1 or better against stage. */
+  --bezel-light: #ebe8df; /* Top-left highlight of the bezel gradient and the logo notch edge. */
+  --bezel-mid: #cfccc2; /* Middle of the bezel gradient. The outer frame is darker than the screen so it reads as lower. */
+  --bezel-dark: #bdbab0; /* Bottom-right of the bezel gradient. */
+  --lime: #d4ff1f; /* Primary accent: active states, KPI diamond, first card, tick marks. Ink text on lime. On ink it is text. */
+  --orange: #ff4d12; /* Hot accent: the second headline line, the fourth card, dial hands, bolt doodle. Text only at 24px or larger (about 3.3:1 on paper); ink text on orange passes 4.5:1. */
+  --tape: #e8dca0; /* Masking-tape strips on doodled corners. Decoration only. */
+  --dial-chrome: #bdbdb8; /* Bezel ring of the watch dial. */
+  --grain: #5c6169; /* Ink of the sparse grey texture layer. Never a flat overlay. */
+  --shadow-hard: 5px 5px 0 #151515; /* Stacked cards: a solid offset block, no blur. */
+  --shadow-hard-lg: 6px 6px 0 #151515; /* KPI diamond and Misc list. */
+  --shadow-screen: 0 0 0 5px rgba(0,0,0,.10), 10px 18px 24px rgba(0,0,0,.38), 3px 5px 0 rgba(0,0,0,.28); /* The foreground screen casting onto the bezel: contact ring, soft drop, hard edge. This is the depth separator. */
+  --shadow-plate: 0 34px 60px -10px rgba(0,0,0,.6), 0 10px 0 -2px #0a0a0a, inset 0 3px 0 rgba(255,255,255,.75), inset 0 -6px 10px rgba(0,0,0,.18); /* The bezel as a lower plate: drop onto stage, thickness edge, top highlight, inner shade. */
+  --shadow-notch: 0 10px 14px rgba(0,0,0,.28); /* The logo notch hanging from the screen. */
+}
+:root {
+  --space-1: 4px; /* Hairline gaps, rail gap 6px rounds to this. */
+  --space-2: 8px; /* Gap between nav pills. */
+  --space-3: 14px; /* Gap between cards and columns. */
+  --space-4: 22px; /* Screen padding top/bottom, column gap. */
+  --space-5: 26px; /* Screen padding left/right, card padding. */
+  --space-6: 33px; /* Bezel thickness: the distance from frame edge to screen edge. */
+  --radius-sm: 8px; /* Rail segments. */
+  --radius-card: 22px; /* Stacked cards, KPI preview boxes. */
+  --radius-screen: 28px; /* The foreground screen. */
+  --radius-notch: 36px; /* Bottom corners of the logo notch. */
+  --radius-frame: 44px; /* The outer bezel frame. */
+  --radius-pill: 999px; /* Nav pills, side tabs, buttons. */
+  --border-heavy: 3px; /* Frame, screen, cards, diamond. Always ink. */
+  --border-light: 1.5px; /* Nav pills. */
+  --font-display: var(--font-tektur), "Tektur", "Arial Black", sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --text-display-xl: 400 82px/0.9 var(--font-display); /* One-line statement headlines, uppercase (Immersion hero). */
+  --text-display: 400 60px/0.92 var(--font-display); /* Home headline, uppercase. Second line in orange. */
+  --text-title: 400 21px/1 var(--font-display); /* Stacked-card titles, uppercase. */
+  --text-label: 400 14px/1 var(--font-display); /* Side tabs, footer strip, numbers. */
+  --text-body: 500 17px/1.35 var(--font-mono); /* Card bodies and short paragraphs. */
+  --text-body-sm: 500 13px/1.4 var(--font-mono); /* Nav pills, captions. */
+  --text-eyebrow: 700 12px/1.2 var(--font-mono); /* Uppercase kickers and KPI labels. */
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 82px;
+  line-height: 0.9;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.display {
+  font-family: var(--font-display);
+  font-size: 60px;
+  line-height: 0.92;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+.body {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}

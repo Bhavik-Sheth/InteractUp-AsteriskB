@@ -1,0 +1,33 @@
+.backdrop { position: fixed; inset: 0; z-index: 1000; background: rgba(10, 10, 10, 0.82); display: grid; place-items: center; overflow: hidden; }
+.stage { position: relative; width: 592px; height: 520px; flex: none; outline: none; }
+.crown, .side { position: absolute; background: transparent; border: 0; cursor: pointer; border-radius: 10px; padding: 0; }
+.crown { left: 500px; top: 224px; width: 84px; height: 72px; }
+.side { left: 520px; top: 320px; width: 40px; height: 78px; }
+.crown:hover { background: rgba(212, 255, 31, 0.18); }
+.side:hover { background: rgba(255, 77, 18, 0.18); }
+.crown:focus-visible, .side:focus-visible { outline: 3px solid var(--orange); }
+.face { position: absolute; left: 36px; top: 36px; width: 449px; height: 449px; border-radius: 50%; overflow: hidden; color: #fff; font-family: var(--font-mono); }
+.screen { position: absolute; inset: 0; display: grid; place-items: center; animation: pop 0.2s ease-out; }
+@keyframes pop { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+
+.clock { width: 100%; height: 100%; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.time { font: 400 92px/1 var(--font-display); color: var(--lime); }
+.secs { font: 400 28px var(--font-display); color: var(--orange); }
+.date { letter-spacing: 3px; font-size: 14px; text-transform: uppercase; }
+.comps { display: flex; gap: 14px; margin-top: 26px; }
+.comp { border: 2px solid var(--lime); border-radius: 99px; padding: 7px 16px; font-weight: 700; font-size: 13px; letter-spacing: 1px; }
+.comp b { color: var(--orange); margin-left: 6px; font-size: 16px; }
+.hint { position: absolute; bottom: 52px; font-size: 10px; letter-spacing: 2px; color: #8b8b88; }
+
+.launcher { position: relative; width: 100%; height: 100%; }
+.bubble { position: absolute; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; border: 3px solid var(--lime); background: var(--ink); color: var(--lime);
+  font: 700 13px var(--font-mono); letter-spacing: 1px; cursor: pointer; transition: transform 0.15s, background 0.15s; }
+.bubble[data-active="true"] { background: var(--lime); color: var(--ink); transform: scale(1.12); }
+.bubble:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.centerLabel { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; font: 400 22px/1.1 var(--font-display); text-transform: uppercase; color: #fff; padding: 0 130px; }
+
+.appWrap { width: 310px; height: 300px; display: flex; flex-direction: column; gap: 6px; }
+.appBar { display: flex; justify-content: space-between; align-items: center; font-size: 10px; letter-spacing: 1.5px; color: var(--lime); font-weight: 700; flex: none; }
+.appBar a { color: var(--orange); }
+.appBar a:hover { text-decoration: underline; }
+.scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #555 transparent; padding: 2px 4px 4px 2px; }

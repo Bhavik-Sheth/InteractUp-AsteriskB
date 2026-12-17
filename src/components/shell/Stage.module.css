@@ -1,0 +1,115 @@
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-width: 960px;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--stage);
+}
+
+/* Bezel: the darker lower plate. It fills the window; the paper screen sits on it. */
+.bezel {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, var(--bezel-light) 0%, var(--bezel-mid) 55%, var(--bezel-dark) 100%);
+  box-shadow: var(--shadow-plate);
+  z-index: 2;
+}
+
+.corner {
+  position: absolute;
+  width: 42px;
+  height: 3px;
+  background: var(--ink);
+}
+.tl { left: 4px; top: 23px; transform: rotate(45deg); }
+.tr { right: 4px; top: 23px; transform: rotate(-45deg); }
+.bl { left: 4px; bottom: 23px; transform: rotate(-45deg); }
+.br { right: 4px; bottom: 23px; transform: rotate(45deg); }
+
+/* Screen: the paper plane on top of the bezel. */
+.screen {
+  position: absolute;
+  inset: var(--space-6);
+  border: var(--border-heavy) solid var(--ink);
+  border-radius: var(--radius-screen);
+  background: var(--paper);
+  box-shadow: var(--shadow-screen);
+  overflow: hidden;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(21, 21, 21, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 21, 21, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+}
+
+/* Page content: a flex column with the standard screen padding. */
+.content {
+  position: absolute;
+  inset: 0;
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  /* Pages can size themselves to the screen with cqh/cqw units. */
+  container-type: size;
+}
+
+.in_left { animation: fromLeft 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.in_right { animation: fromRight 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.in_bottom { animation: fromBottom 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.in_top { animation: fromTop 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* Moving "left" means the new screen was to the left, so it enters from the left. */
+@keyframes fromLeft { from { transform: translateX(-40%); opacity: 0; } }
+@keyframes fromRight { from { transform: translateX(40%); opacity: 0; } }
+@keyframes fromBottom { from { transform: translateY(40%); opacity: 0; } }
+@keyframes fromTop { from { transform: translateY(-40%); opacity: 0; } }
+
+/* Edge strips: the exposed bezel around the screen. Clicking one moves that way. */
+.edge {
+  all: unset;
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.edge_left { left: 0; top: var(--space-6); bottom: var(--space-6); width: var(--space-6); }
+.edge_right { right: 0; top: var(--space-6); bottom: var(--space-6); width: var(--space-6); }
+.edge_top { top: 0; left: var(--space-6); right: var(--space-6); height: var(--space-6); }
+.edge_bottom { bottom: 0; left: var(--space-6); right: var(--space-6); height: var(--space-6); }
+
+.edge:hover,
+.edge:focus-visible {
+  background: rgba(21, 21, 21, 0.07);
+}
+.edge:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: -3px;
+}
+
+/* Hint label, only visible while hovering/focusing the edge. */
+.edgeLabel {
+  font: var(--text-eyebrow);
+  letter-spacing: 2px;
+  color: var(--ink);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.edge:hover .edgeLabel,
+.edge:focus-visible .edgeLabel {
+  opacity: 1;
+}
+.edge_left .edgeLabel { writing-mode: vertical-rl; transform: rotate(180deg); }
+.edge_right .edgeLabel { writing-mode: vertical-rl; }
