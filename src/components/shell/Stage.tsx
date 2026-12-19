@@ -80,6 +80,14 @@ export default function Stage({ children }: { children: ReactNode }) {
           </div>
         </main>
       </div>
+      {/* Phones: the same moves as a bottom bar (the bezel edges are too thin to tap). */}
+      <nav className={styles.mobileNav} aria-label="Screens" data-tour="nav">
+        {(["left", "top", "bottom", "right"] as Side[]).filter((side) => neighbours[side]).map((side) => (
+          <button key={side} type="button" className={styles.mobileBtn} onClick={() => go(side)}>
+            {side === "left" || side === "top" ? `${ARROW[side]} ${neighbours[side]!.label}` : `${neighbours[side]!.label} ${ARROW[side]}`}
+          </button>
+        ))}
+      </nav>
       <TextureLayer />
     </div>
   );

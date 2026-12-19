@@ -16,7 +16,7 @@ export default function ImpactBrand() {
         ))}
       </div>
       <div className={s.panel}>
-        <div className="eyebrow" style={{ marginBottom: 8 }}>Collaborate with us</div>
+        <div className="eyebrow uppercase" style={{ marginBottom: 8 }}>Collaborate with us</div>
         <ul className={s.checks}>
           {IMPACT_BRAND.collabs.map((c) => (
             <li key={c} className={s.check}>

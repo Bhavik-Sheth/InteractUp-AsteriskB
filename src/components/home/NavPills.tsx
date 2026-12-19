@@ -1,9 +1,10 @@
 import Link from "next/link";
+import TourButton from "@/components/tour/TourButton";
 import s from "./Home.module.css";
 
 const PILLS = [
   { label: "Explore", href: "/misc" },
-  { label: "Events", href: "/gallery" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Community", href: "/misc/circle-match" },
 ];
 
@@ -15,6 +16,7 @@ export default function NavPills() {
           {p.label}
         </Link>
       ))}
+      <TourButton />
     </nav>
   );
 }

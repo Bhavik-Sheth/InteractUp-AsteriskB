@@ -29,7 +29,7 @@ export default function KpiDiamond() {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <span className={s.kpiText}>
+          <span key={i} className={s.kpiText}>
             <span className={s.kpiV}>{kpi.v}</span>
             <span className={s.kpiL}>{kpi.l}</span>
           </span>

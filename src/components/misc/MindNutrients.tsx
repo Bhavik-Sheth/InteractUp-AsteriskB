@@ -41,7 +41,7 @@ export default function MindNutrients() {
         ))}
       </div>
       <div className={`${s.panel} ${s.lime}`}>
-        <div className="eyebrow">Teach timer demo / 10 minutes</div>
+        <div className="eyebrow uppercase">Teach timer demo / 10 minutes</div>
         <div className={s.timer} role="timer" aria-live="off">
           {mm}:{ss}
         </div>

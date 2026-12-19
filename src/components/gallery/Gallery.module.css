@@ -7,8 +7,10 @@
 .pillActive, .pillActive:hover { background: var(--ink); color: var(--white); }
 .gridWrap { position: relative; flex: 1; min-height: 0; }
 .grid { height: 100%; display: grid; gap: 14px; grid-auto-flow: dense; }
-.slot { position: relative; padding: 0; text-align: left; background: #3a3a3a; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden; color: #d9d6cd; font: inherit; font-size: 13px; display: flex; align-items: flex-end; cursor: pointer; filter: grayscale(1) contrast(1.1); }
-.slot:hover { outline: 3px solid var(--lime); outline-offset: -3px; }
+.slot { position: relative; padding: 0; text-align: left; background: repeating-linear-gradient(135deg, #3a3a3a 0 18px, #353535 18px 36px); box-shadow: var(--shadow-hard); transition: transform 0.15s, box-shadow 0.15s; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden; color: #d9d6cd; font: inherit; font-size: 13px; display: flex; align-items: flex-end; cursor: pointer; }
+.slot:hover { transform: translate(-3px, -3px) rotate(-0.4deg); box-shadow: 8px 8px 0 var(--ink); }
+.slot:hover .cat { color: var(--orange); }
+.ghost { position: absolute; inset: 0; display: grid; place-items: center; font: 400 clamp(60px, 14cqh, 130px)/1 var(--font-display); color: #4a4a4a; pointer-events: none; }
 .wide { grid-column: span 2; }
 .label { position: relative; z-index: 1; padding: 12px; display: flex; flex-direction: column; gap: 3px; background: linear-gradient(0deg, rgba(21, 21, 21, 0.8), transparent); width: 100%; }
 .cat { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--lime); font-weight: 700; }
@@ -23,3 +25,12 @@
 .nav, .close { font: 700 20px/1 var(--font-display); width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--ink); background: var(--lime); color: var(--ink); cursor: pointer; flex: 0 0 auto; }
 .nav:hover, .close:hover { background: var(--orange); }
 .close { position: absolute; top: -22px; right: -22px; width: 44px; height: 44px; font-size: 18px; }
+
+@media (max-width: 760px) {
+  .titleRow { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .title { font-size: 54px; }
+  .gridWrap { flex: 0 0 auto; }
+  .grid { height: auto; grid-template-columns: 1fr 1fr !important; grid-template-rows: none !important; grid-auto-rows: 150px; }
+  .overlay { padding: 16px; flex-wrap: wrap; }
+  .frame { width: 100%; }
+}

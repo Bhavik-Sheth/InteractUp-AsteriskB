@@ -7,23 +7,29 @@
 .np:hover{background:var(--ink);color:#fff}
 .watch{position:absolute;right:14px;top:10px;z-index:5}
 /* Sizes scale with the screen height (cqh = 1% of the Stage content box) so nothing overlaps on short windows. */
-.main{position:relative;flex:1;display:flex;gap:22px;min-height:0;--card-closed:clamp(44px,7.5cqh,66px);--card-open:clamp(112px,19cqh,170px)}
-.rail{flex:0 0 14px;display:flex;flex-direction:column;gap:6px;padding:4px 0}
-.seg{flex:1;border:2px solid var(--ink);border-radius:8px;background:var(--lime)}
+.main{position:relative;flex:1;display:flex;gap:22px;min-height:0;--card-closed:clamp(46px,8.6cqh,76px);--card-open:clamp(116px,23cqh,210px)}
+.body{display:flex;gap:22px;min-height:0}
+.rail{flex:0 0 14px;display:flex;flex-direction:column;gap:0;padding:0}
+.seg{box-sizing:border-box;border:2px solid var(--ink);border-radius:8px;background:var(--lime);margin-top:6px;transition:height .25s}
+.seg:first-child{margin-top:0}
 .segOn{background:var(--ink)}
-.center{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(14px,3cqh,26px)}
+.center{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,5cqh,44px);padding-bottom:clamp(8px,3cqh,30px)}
 .head{position:relative}
-.h1{margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(36px,7.2cqh,60px);line-height:.92;color:var(--ink);text-transform:uppercase}
-.h1 span{color:var(--orange)}
-.stack{display:flex;flex-direction:column}
+.h1{margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(36px,9cqh,78px);line-height:.92;color:var(--ink);text-transform:uppercase}
+.h1 .hot{color:var(--orange)}
+.line{position:relative;display:inline-block}
+.bolt{position:absolute;left:100%;top:-.1em;margin-left:.25em;width:.6em;height:auto}
+.ast{position:absolute;left:100%;bottom:.05em;margin-left:.3em;width:.45em;height:auto}
+.scribble{position:absolute;left:0;bottom:-.32em;width:100%;height:.3em}
+.stack{flex:1;min-width:0;display:flex;flex-direction:column}
 .card{position:relative;box-sizing:border-box;border:3px solid var(--ink);border-radius:22px;padding:0 24px;overflow:hidden;transition:height .25s;box-shadow:var(--shadow-hard)}
 .cardBtn{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;width:100%;height:var(--card-closed);cursor:pointer}
 .cardBtn:focus-visible{outline:3px solid var(--orange);outline-offset:-6px}
 .cardLeft{display:flex;align-items:center;gap:16px}
 .num{font-family:var(--font-display);font-size:14px;opacity:.85}
-.title{font-family:var(--font-display);font-size:21px;line-height:1;text-transform:uppercase}
+.title{font-family:var(--font-display);font-size:clamp(18px,3cqh,26px);line-height:1;text-transform:uppercase}
 .mark{font-family:var(--font-display);font-size:20px}
-.cardBody{padding:0 0 14px 48px;font-size:clamp(14px,2cqh,17px);line-height:1.35;font-weight:500;max-width:520px}
+.cardBody{padding:0 0 14px 48px;font-size:clamp(14px,2.3cqh,19px);line-height:1.35;font-weight:500;max-width:64ch}
 .kpiCol{flex:0 0 280px;display:flex;flex-direction:column;justify-content:flex-end;min-height:0;padding-bottom:6px}
 .kpiBox{position:relative;height:clamp(180px,34cqh,300px);display:flex;align-items:center;justify-content:center}
 .diamond{all:unset;cursor:pointer;width:clamp(116px,21cqh,184px);height:clamp(116px,21cqh,184px);box-sizing:border-box;border:3px solid var(--ink);background:var(--paper-raised);transform:rotate(45deg);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-hard-lg)}
@@ -35,3 +41,31 @@
 .footer a{color:#fff;text-decoration:none}
 .footer a:hover{text-decoration:underline}
 .lime{color:var(--lime)}
+/* Motion: doodles bob, cards nudge on hover, the KPI value pops when it changes. */
+.line svg{animation:bob 3.2s ease-in-out infinite}
+.line svg:last-child{animation-delay:-1.6s}
+@keyframes bob{50%{transform:translateY(-6%) rotate(6deg)}}
+.cardBtn:hover .mark{display:inline-block;transform:rotate(90deg);transition:transform .2s}
+.card:hover{box-shadow:7px 7px 0 var(--ink)}
+.kpiText{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:rotate(-45deg) scale(.7)}}
+.diamond{transition:transform .2s}
+.diamond:hover{transform:rotate(45deg) scale(1.05)}
+
+@media (max-width:760px){
+  .topbar .np{display:none}
+  .topbar{justify-content:flex-end;margin-bottom:-36px;z-index:4}
+  .notch{position:relative;left:auto;top:-16px;margin:0 auto -8px;width:220px;height:62px}
+  .topbar{flex-wrap:wrap;height:auto;flex:0 0 auto}
+  .watch{position:relative;right:auto;top:auto;align-self:center;height:150px}
+  .watch > button{transform:scale(.72);transform-origin:top center}
+  .main{flex-direction:column;--card-closed:58px;--card-open:200px}
+  .h1{font-size:clamp(34px,11cqw,60px)}
+  .rail{display:none}
+  .kpiCol{flex:0 0 auto;align-items:center}
+  .kpiBox{height:220px;width:260px}
+  .diamond{width:140px;height:140px}
+  .title{font-size:17px}
+  .cardBody{padding-left:8px}
+  .footer{margin:8px -16px -20px;flex-direction:column;gap:10px;padding:16px 0;flex:0 0 auto;border-radius:0 0 18px 18px}
+}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import ScreenHeader from "@/components/shell/ScreenHeader";
 import { MISC_SECTIONS } from "@/lib/routes";
 import { SOCIALS } from "@/lib/content";
+import { Asterisk, Bolt, Scribble } from "@/components/shell/Doodles";
 import s from "@/components/misc/Misc.module.css";
 
 export default function MiscHub() {
@@ -13,6 +14,11 @@ export default function MiscHub() {
           <h1 className={s.hubTitle}>
             More<span className="text-orange">.</span>
           </h1>
+          <div style={{ position: "relative", flex: 1 }} aria-hidden="true">
+            <Scribble width={230} style={{ position: "absolute", left: 4, top: 6 }} />
+            <Bolt size={52} style={{ position: "absolute", left: 210, top: "30%", transform: "rotate(10deg)" }} />
+            <Asterisk size={46} color="var(--orange)" style={{ position: "absolute", left: 40, top: "45%", strokeWidth: 7 }} />
+          </div>
           <div>
             <p className={s.hubLine}>Everything else that keeps the network running.</p>
             <div className={s.socials}>

@@ -37,7 +37,7 @@ export default function CircleMatch() {
             type="button"
             className="btn btn--paper"
             disabled={step === 0}
-            style={{ opacity: step === 0 ? 0.4 : 1 }}
+            style={{ visibility: step === 0 ? "hidden" : "visible" }}
             onClick={() => setAnswers(answers.slice(0, -1))}
           >
             ← Back

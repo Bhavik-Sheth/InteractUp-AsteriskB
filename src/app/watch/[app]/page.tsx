@@ -3,6 +3,9 @@ import ScreenHeader from "@/components/shell/ScreenHeader";
 import WatchFullApp from "@/components/watch/WatchFullApp";
 import { BOOTH } from "@/lib/content";
 import { WATCH_APPS } from "@/lib/routes";
+import Link from "next/link";
+import { Crown, Scribble } from "@/components/shell/Doodles";
+import w from "./WatchPage.module.css";
 
 // All params are known at build time (generateStaticParams), so blocking on them is fine.
 export const instant = false;
@@ -27,14 +30,17 @@ export default async function WatchApp({ params }: PageProps<"/watch/[app]">) {
   return (
     <>
       <ScreenHeader />
-      <div style={{ flex: 1, minHeight: 0, display: "grid", gridTemplateColumns: "330px 1fr", gap: 28 }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 18, paddingTop: 8 }}>
-          <h1 style={{ margin: 0, font: "400 42px/0.95 var(--font-display)", textTransform: "uppercase", overflowWrap: "anywhere" }}>
+      <div className={w.split}>
+        <div className={w.side}>
+          <h1 className={w.title}>
             {words.join(" ")} <span className="text-orange">{last}</span>
           </h1>
+          <Scribble width={200} />
           <p className="body" style={{ margin: 0 }}>{DESCRIPTIONS[s.slug]}</p>
+          <Link href="/" className="btn btn--paper" style={{ alignSelf: "flex-start" }}>← Home</Link>
+          <span className={w.crown}><Crown size={110} /></span>
         </div>
-        <div className="scroll-y" style={{ padding: "4px 10px 10px 4px" }}>
+        <div className={`scroll-y ${w.main}`}>
           <WatchFullApp slug={s.slug} />
         </div>
       </div>

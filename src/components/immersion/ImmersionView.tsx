@@ -2,26 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { IMMERSION } from "@/lib/content";
+import WatchDial from "@/components/watch/WatchDial";
+import { Asterisk } from "@/components/shell/Doodles";
 import styles from "./Immersion.module.css";
-
-function Dial() {
-  return (
-    <svg className={styles.dial} viewBox="0 0 200 200" width="130" height="130" aria-hidden="true">
-      <circle cx="100" cy="100" r="96" fill="#151515" stroke="#bdbdb8" strokeWidth="5" />
-      <g fill="#d4ff1f" fontFamily="Inter,sans-serif" fontSize="10" fontWeight="700" textAnchor="middle">
-        <text x="100" y="34">EVENTS</text>
-        <text x="154" y="62">INITIATIVES</text>
-        <text x="154" y="132">PARTNERS</text>
-        <text x="100" y="172">HOME</text>
-        <text x="46" y="132">COMMUNITY</text>
-        <text x="46" y="62">ABOUT</text>
-      </g>
-      <line x1="100" y1="100" x2="100" y2="160" stroke="#ff4d12" strokeWidth="3.5" />
-      <line x1="100" y1="100" x2="140" y2="64" stroke="#ff4d12" strokeWidth="3.5" />
-      <circle cx="100" cy="100" r="6" fill="#ff4d12" />
-    </svg>
-  );
-}
 
 export default function ImmersionView() {
   const [open, setOpen] = useState(false);
@@ -35,10 +18,14 @@ export default function ImmersionView() {
 
   return (
     <div className={styles.hero}>
-      <div className={styles.reel} data-picture-slot="">Immersion reel, drop a photo or frame here</div>
+      <div className={styles.reel} data-picture-slot="">
+        <Asterisk size={320} color="#3d3d3d" style={{ strokeWidth: 4 }} />
+      </div>
       <div className={styles.fade} aria-hidden="true" />
       <div className={styles.band} aria-hidden="true" />
-      <Dial />
+      <div className={styles.dial}>
+        <WatchDial />
+      </div>
 
       <div className={styles.bottom}>
         <div>

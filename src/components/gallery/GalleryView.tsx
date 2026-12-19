@@ -78,7 +78,7 @@ export default function GalleryView() {
               onClick={() => setOpen(i)}
               aria-label={`Open ${p.title}`}
             >
-              <PhotoFill photo={p} sizes="500px" />
+              {p.src ? <PhotoFill photo={p} sizes="500px" /> : <span className={styles.ghost} aria-hidden="true">{String(p.id).padStart(2, "0")}</span>}
               <span className={styles.label}>
                 <span className={styles.cat}>{p.cat}</span>
                 <span className={styles.name}>{p.title}</span>
@@ -88,7 +88,7 @@ export default function GalleryView() {
           {n === 0 && <div className={styles.empty}>No photos yet.</div>}
         </div>
         <Tape rotate={-8} style={{ left: 380, top: -12 }} />
-        <Tape rotate={6} style={{ right: 210, bottom: -10 }} />
+        <Tape rotate={38} style={{ right: -26, top: 4 }} />
       </div>
 
       {current && (
