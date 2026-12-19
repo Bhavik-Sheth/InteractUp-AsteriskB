@@ -211,7 +211,7 @@ Every change had to pass TypeScript type checks and ESLint. All AI-assisted outp
 
 | Name | Role | GitHub |
 | --- | --- | --- |
-| _[Name]_ | _[Role]_ | _[@handle]_ |
-| _[Name]_ | _[Role]_ | _[@handle]_ |
+| Bhavik Sheth |  Bhavik-Sheth |
+| Parvati Iyer |  parvatiiyer  |
 
 <!-- TODO: fill in team members -->
