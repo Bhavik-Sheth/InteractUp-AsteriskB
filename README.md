@@ -209,8 +209,8 @@ Every change had to pass TypeScript type checks and ESLint. All AI-assisted outp
 
 **Team AsteriskB**
 
-| Name | Role | GitHub |
-| --- | --- | --- |
+| Name | GitHub |
+| --- | --- |
 | Bhavik Sheth |  Bhavik-Sheth |
 | Parvati Iyer |  parvatiiyer  |
 
