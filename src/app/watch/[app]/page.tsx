@@ -32,7 +32,7 @@ export default async function WatchApp({ params }: PageProps<"/watch/[app]">) {
       <ScreenHeader />
       <div className={w.split}>
         <div className={w.side}>
-          <h1 className={w.title}>
+          <h1 className={w.title} data-long={last!.length > 10}>
             {words.join(" ")} <span className="text-orange">{last}</span>
           </h1>
           <Scribble width={200} />

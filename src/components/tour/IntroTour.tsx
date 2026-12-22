@@ -90,7 +90,7 @@ export default function IntroTour() {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
-      else if (e.key === "ArrowRight" || e.key === "Enter") setI((n) => Math.min(n + 1, STEPS.length - 1));
+      else if (e.key === "ArrowRight" || (e.key === "Enter" && !(e.target as Element).closest("button, a"))) setI((n) => Math.min(n + 1, STEPS.length - 1));
       else if (e.key === "ArrowLeft") setI((n) => Math.max(n - 1, 0));
     };
     window.addEventListener("keydown", onKey);

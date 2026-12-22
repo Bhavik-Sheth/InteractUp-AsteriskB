@@ -671,13 +671,12 @@ export function createFlameWrap(
       output.height = height;
     }
     const box = htmlInCanvas ? source : content;
-    const outRect = output.getBoundingClientRect();
-    const boxRect = box.getBoundingClientRect();
-    if (outRect.width > 0 && boxRect.width > 0) {
-      rect.cx = (boxRect.left + boxRect.right) / 2 - outRect.left;
-      rect.cy = outRect.bottom - (boxRect.top + boxRect.bottom) / 2;
-      rect.hx = boxRect.width / 2;
-      rect.hy = boxRect.height / 2;
+    // Local patch: measure by layout, not getBoundingClientRect, so a tilted wrapper does not shift the flame.
+    if (output.offsetWidth > 0 && box.offsetWidth > 0) {
+      rect.cx = box.offsetLeft - output.offsetLeft + box.offsetWidth / 2;
+      rect.cy = output.offsetHeight - (box.offsetTop - output.offsetTop + box.offsetHeight / 2);
+      rect.hx = box.offsetWidth / 2;
+      rect.hy = box.offsetHeight / 2;
     }
     if (htmlInCanvas) {
       const sourceWidth = Math.max(1, Math.round(source.clientWidth * dpr));

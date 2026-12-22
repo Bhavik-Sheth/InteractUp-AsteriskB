@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { GALLERY, GALLERY_FILTERS } from "@/lib/content";
 import { Asterisk, Tape } from "@/components/shell/Doodles";
 import FlameWrap from "@/components/canvasui/FlameWrap";
 import Canvas from "@/components/canvasui/Canvas";
-import FrameTexture from "./FrameTexture";
+import DepthWalk, { type Box } from "./DepthWalk";
 import styles from "./Gallery.module.css";
 
 type Photo = (typeof GALLERY)[number];
@@ -31,39 +31,15 @@ function TileFace({ photo, eager }: { photo: Photo; eager?: boolean }) {
   );
 }
 
-type Lit = { photo: Photo; el: HTMLElement; rect: DOMRect; grid: DOMRect };
-
-const measure = (el: HTMLElement) => ({ rect: el.getBoundingClientRect(), grid: el.parentElement!.getBoundingClientRect() });
-
-// Flames may reach past the tile, but a half-scrolled tile must not spill out of the grid.
-function clipToGrid({ rect, grid }: Lit) {
-  const top = rect.top < grid.top ? grid.top - rect.top : -320;
-  const bottom = rect.bottom > grid.bottom ? rect.bottom - grid.bottom : -60;
-  return `inset(${top}px -60px ${bottom}px -60px)`;
-}
+type Lit = { photo: Photo; box: Box };
 
 export default function GalleryView() {
   const [filter, setFilter] = useState<(typeof GALLERY_FILTERS)[number]>("All");
   const [open, setOpen] = useState<number | null>(null); // index into `shown`
-  // The tile on fire, and where it and its scrolling grid sit on screen.
+  // The tile on fire and where it sits on screen.
   const [lit, setLit] = useState<Lit | null>(null);
-  const light = (photo: Photo, el: HTMLElement) => setLit({ photo, el, ...measure(el) });
-  const isLit = lit !== null;
-  const grid = useRef<HTMLDivElement>(null);
 
-  // Keep the flame on its tile while the grid or the page scrolls.
-  useEffect(() => {
-    if (!isLit) return;
-    const follow = () => setLit((l) => l && { ...l, ...measure(l.el) });
-    window.addEventListener("scroll", follow, true);
-    window.addEventListener("resize", follow);
-    return () => {
-      window.removeEventListener("scroll", follow, true);
-      window.removeEventListener("resize", follow);
-    };
-  }, [isLit]);
-
-  const shown = GALLERY.filter((p) => filter === "All" || p.cat === filter);
+  const shown = useMemo(() => GALLERY.filter((p) => filter === "All" || p.cat === filter), [filter]);
   const n = shown.length;
 
   const step = useCallback(
@@ -111,42 +87,30 @@ export default function GalleryView() {
       </div>
 
       <div className={styles.gridWrap}>
-        <div ref={grid} className={`${styles.grid} scroll-y`}>
-          {shown.map((p, i) => (
-            <button
-              key={p.id}
-              type="button"
-              data-picture-slot=""
-              className={`${styles.slot} ${lit?.photo.id === p.id ? styles.lit : ""}`}
-              onClick={() => {
-                setLit(null);
-                setOpen(i);
-              }}
-              onPointerEnter={(e) => light(p, e.currentTarget)}
-              onPointerLeave={() => setLit(null)}
-              onFocus={(e) => e.currentTarget.matches(":focus-visible") && light(p, e.currentTarget)}
-              onBlur={() => setLit(null)}
-              aria-label={`Open ${p.title}`}
-            >
-              <TileFace photo={p} />
-            </button>
-          ))}
-          <FrameTexture grid={grid} items={filter} />
-        </div>
+        <DepthWalk
+          photos={shown}
+          litId={lit?.photo.id}
+          face={(p) => <TileFace photo={p} />}
+          onLight={setLit}
+          onOpen={(i) => {
+            setLit(null);
+            setOpen(i);
+          }}
+        />
         <Tape rotate={-8} style={{ left: 380, top: -12 }} />
         <Tape rotate={38} style={{ right: -26, top: 4 }} />
       </div>
 
-      {/* One flame, one WebGL context: a copy of the lit tile burning over it. It lives on <body> so the scrolling grid cannot clip it. */}
+      {/* One flame, one WebGL context: a copy of the lit tile burning over it. It lives on <body> so the walk cannot clip it. */}
       {lit &&
         createPortal(
-          <div className={styles.flame} style={{ left: lit.rect.left, top: lit.rect.top, width: lit.rect.width, height: lit.rect.height, clipPath: clipToGrid(lit) }} aria-hidden="true">
+          <div className={styles.flame} style={{ ...lit.box, rotate: `${lit.box.angle}deg`, scale: `${lit.box.scale}` }} aria-hidden="true">
             <FlameWrap key={lit.photo.id} style={{ width: "100%", height: "100%" }} color={NEON_BLUE} radius={18}>
               <div className={`${styles.slot} ${styles.copy}`}>
                 <TileFace photo={lit.photo} eager />
               </div>
             </FlameWrap>
-            {/* The sheet under the grid cannot reach the burning copy, so it gets its own. */}
+            {/* The sheet over the walk cannot reach the burning copy, so it gets its own. */}
             <Canvas preset="canvas" layer="foreground" style={{ position: "absolute", inset: 0, borderRadius: 18, overflow: "hidden" }} />
           </div>,
           document.body,
@@ -158,7 +122,7 @@ export default function GalleryView() {
             ←
           </button>
           <div className={styles.frame} onClick={(e) => e.stopPropagation()}>
-            <button type="button" className={styles.close} aria-label="Close" onClick={() => setOpen(null)}>
+            <button type="button" autoFocus className={styles.close} aria-label="Close" onClick={() => setOpen(null)}>
               ×
             </button>
             <div className={styles.photo}>

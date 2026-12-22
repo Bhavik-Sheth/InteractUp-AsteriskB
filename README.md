@@ -52,7 +52,7 @@ The look follows the brand's own voice: loud, poster-like and hand-made.
 | Screen | Route | Where it sits | What is on it |
 | --- | --- | --- | --- |
 | Home | `/` | Centre | Headline, four expandable story cards, KPI diamond, live watch dial, footer strip |
-| Gallery | `/gallery` | Left of Home | Black-and-white photo grid with filters and a full-screen viewer |
+| Gallery | `/gallery` | Left of Home | Black-and-white posters on a spiral you scroll into, with filters and a full-screen viewer |
 | Immersion | `/immersion` | Right of Home | University Immersion Program hero; play button opens program details |
 | More | `/misc` | Below Home | Hub for the four sub-pages and Join the network |
 | More sub-pages | `/misc/[slug]` | Below More, chained left/right | Circle Match, Startup Launch, Mind Nutrients, Impact & Brand |
@@ -82,6 +82,8 @@ Click the dial to open a tiny watch OS. The crown is the scroll wheel or up/down
 
 ### Gallery
 - Filters: All, Leader Talks, Debates & Battles, Reels, Workshops.
+- Scroll, drag or use the arrow keys through the gallery: it opens as a dense wall of every poster, which gathers into a spiral with a faint comet trail. From there the front one zooms past and fades as the next comes round to take its place.
+- Canvas weave on every frame and a neon blue flame on the hovered one.
 - Full-screen viewer with previous / next and close.
 
 ### Immersion
@@ -148,7 +150,7 @@ npm run lint       # ESLint
     ├── components/
     │   ├── shell/          # Stage (bezel + screen), TextureLayer, Doodles, ScreenHeader
     │   ├── home/           # HomeMain, StackedCards, KpiDiamond, NavPills, LogoNotch, FooterStrip
-    │   ├── gallery/        # GalleryView
+    │   ├── gallery/        # GalleryView, DepthWalk
     │   ├── immersion/      # ImmersionView
     │   ├── misc/           # CircleMatch, StartupLaunch, MindNutrients, ImpactBrand
     │   ├── watch/          # WatchDial, WatchOS, WatchApps, useNow, useStreak
@@ -187,13 +189,13 @@ Components: FrameBezel, LogoNotch, NavPill, StackedCards, KpiDiamond, WatchDial,
 
 - Keyboard support across navigation, the watch, the tour and the gallery viewer.
 - ARIA labels and dialog roles on interactive overlays.
-- Reduced-motion setting respected site-wide, except the gallery's hover flame, which always animates.
+- Reduced-motion setting respected site-wide, except in the gallery, whose walk and hover flame always animate.
 - Colour pairs chosen for contrast (e.g. ink on orange passes 4.5:1).
 
 ## Limitations
 
 - No backend: team profile, streak starting values and Speaker Booth scores are mock data.
-- Gallery photos are placeholder slots until real event photos are added.
+- Gallery reels stream from interactup.in.
 
 ## AI tools disclosure
 

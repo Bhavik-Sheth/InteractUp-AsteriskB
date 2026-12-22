@@ -1,6 +1,7 @@
 .split { flex: 1; min-height: 0; display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 28px; }
 .side { display: flex; flex-direction: column; gap: 18px; padding: 8px 0; }
 .title { margin: 0; font: 400 clamp(42px, 8cqh, 64px)/0.95 var(--font-display); text-transform: uppercase; overflow-wrap: anywhere; }
+.title[data-long="true"] { font-size: 36px; } /* one long word must fit the column whole */
 .main { padding: 4px 10px 10px 4px; display: flex; flex-direction: column; justify-content: safe center; }
 .crown { margin-top: auto; transform: rotate(-8deg); }
 
