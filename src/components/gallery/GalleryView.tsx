@@ -1,11 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { GALLERY, GALLERY_FILTERS } from "@/lib/content";
 import { Asterisk, Tape } from "@/components/shell/Doodles";
 import FlameWrap from "@/components/canvasui/FlameWrap";
+import Canvas from "@/components/canvasui/Canvas";
+import FrameTexture from "./FrameTexture";
 import styles from "./Gallery.module.css";
 
 type Photo = (typeof GALLERY)[number];
@@ -47,6 +49,7 @@ export default function GalleryView() {
   const [lit, setLit] = useState<Lit | null>(null);
   const light = (photo: Photo, el: HTMLElement) => setLit({ photo, el, ...measure(el) });
   const isLit = lit !== null;
+  const grid = useRef<HTMLDivElement>(null);
 
   // Keep the flame on its tile while the grid or the page scrolls.
   useEffect(() => {
@@ -108,7 +111,7 @@ export default function GalleryView() {
       </div>
 
       <div className={styles.gridWrap}>
-        <div className={`${styles.grid} scroll-y`}>
+        <div ref={grid} className={`${styles.grid} scroll-y`}>
           {shown.map((p, i) => (
             <button
               key={p.id}
@@ -128,6 +131,7 @@ export default function GalleryView() {
               <TileFace photo={p} />
             </button>
           ))}
+          <FrameTexture grid={grid} items={filter} />
         </div>
         <Tape rotate={-8} style={{ left: 380, top: -12 }} />
         <Tape rotate={38} style={{ right: -26, top: 4 }} />
@@ -142,6 +146,8 @@ export default function GalleryView() {
                 <TileFace photo={lit.photo} eager />
               </div>
             </FlameWrap>
+            {/* The sheet under the grid cannot reach the burning copy, so it gets its own. */}
+            <Canvas preset="canvas" layer="foreground" style={{ position: "absolute", inset: 0, borderRadius: 18, overflow: "hidden" }} />
           </div>,
           document.body,
         )}

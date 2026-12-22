@@ -7,7 +7,7 @@
 .pillActive, .pillActive:hover { background: var(--ink); color: var(--white); }
 .gridWrap { position: relative; flex: 1; min-height: 0; }
 /* Padding leaves room for the hard shadows inside the scroll box. */
-.grid { height: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 14px; padding: 2px 8px 8px 2px; }
+.grid { position: relative; height: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 14px; padding: 2px 8px 8px 2px; }
 /* Tiles are portrait, like the posters they hold. */
 .slot { position: relative; width: 100%; aspect-ratio: 3 / 4; padding: 0; text-align: left; background: repeating-linear-gradient(135deg, #3a3a3a 0 18px, #353535 18px 36px); box-shadow: var(--shadow-hard); border: 3px solid var(--ink); border-radius: 18px; overflow: hidden; color: #d9d6cd; font: inherit; font-size: 13px; display: flex; align-items: flex-end; cursor: pointer; }
 .play { position: absolute; left: 50%; top: 40%; translate: -50% -50%; display: grid; place-items: center; width: 60px; height: 60px; border: 3px solid var(--ink); border-radius: 50%; background: var(--lime); color: var(--ink); font: 400 22px/1 var(--font-display); }
