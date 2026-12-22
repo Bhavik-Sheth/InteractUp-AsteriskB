@@ -187,7 +187,7 @@ Components: FrameBezel, LogoNotch, NavPill, StackedCards, KpiDiamond, WatchDial,
 
 - Keyboard support across navigation, the watch, the tour and the gallery viewer.
 - ARIA labels and dialog roles on interactive overlays.
-- Reduced-motion setting respected site-wide.
+- Reduced-motion setting respected site-wide, except the gallery's hover flame, which always animates.
 - Colour pairs chosen for contrast (e.g. ink on orange passes 4.5:1).
 
 ## Limitations

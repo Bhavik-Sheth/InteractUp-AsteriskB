@@ -41,18 +41,29 @@ export const ECOSYSTEMS = [
   { title: "InteractUp International", focus: "Global Delegates & Summits" },
 ];
 
-export const GALLERY_FILTERS = ["All", "Leader Talks", "Debates & Battles", "Reels", "Workshops"] as const;
+export const GALLERY_FILTERS = ["All", "Leader Talks", "Debates & Battles", "Reels & Clips", "Workshops & Meetups"] as const;
 
-// Placeholder slots: drop real photos into /public/gallery and set `src`.
+// Real items from https://interactup.in/gallery. Photos are in /public/gallery; reels stream from the live site.
 export const GALLERY = [
-  { id: 1, title: "InspireTalk: founders on stage", cat: "Leader Talks", src: "" },
-  { id: 2, title: "National debate finals", cat: "Debates & Battles", src: "" },
-  { id: 3, title: "30-second booth reels", cat: "Reels", src: "" },
-  { id: 4, title: "LinkedIn branding workshop", cat: "Workshops", src: "" },
-  { id: 5, title: "Mock press round", cat: "Debates & Battles", src: "" },
-  { id: 6, title: "Bangalore Connect Circle mixer", cat: "Reels", src: "" },
-  { id: 7, title: "Campus chapter launch", cat: "Leader Talks", src: "" },
-  { id: 8, title: "Storytelling lab", cat: "Workshops", src: "" },
+  { id: 1, title: "Mock Press: Samay Raina Simulation", cat: "Reels & Clips", src: "https://interactup.in/assets/gallery/mock_press_samay.mp4", desc: "A highly entertaining mock press session demonstrating confident humor, body language, and spontaneous speech skills." },
+  { id: 2, title: "Mock Press: Rahul Gandhi Simulation", cat: "Reels & Clips", src: "https://interactup.in/assets/gallery/mock_press_rahul.mp4", desc: "An incredible mock press event where student builders roleplay press conferences under extreme cross-examination." },
+  { id: 3, title: "Reel: JAM 2.0 Speaking Clash", cat: "Reels & Clips", src: "https://interactup.in/assets/gallery/jam_reel_1.mp4", desc: "High-energy visual recap of student builders crushing stage anxiety in 60-second impromptu games." },
+  { id: 4, title: "Reel 2: JAM 2.0 Speaking Clash", cat: "Reels & Clips", src: "https://interactup.in/assets/gallery/jam_reel_2.mp4", desc: "Fast-paced Just A Minute (JAM) rounds showcasing rapid upskilling and stage presence." },
+  { id: 5, title: "Inspire Talk: Agam Agarwal", cat: "Leader Talks", src: "/gallery/inspire_agam.png", desc: "Tech Lead Agam Agarwal shares keys to scaling operations and cracking software mastermind frameworks." },
+  { id: 6, title: "Inspire Talk: Rajeev Tiwari", cat: "Leader Talks", src: "/gallery/inspire_rajeev.png", desc: "VP-level strategic insights on leading teams, driving execution, and launching soft-skill growth hubs." },
+  { id: 7, title: "Leader Talk: CA & CFA Elite", cat: "Leader Talks", src: "/gallery/cfa_talk.png", desc: "An open masterclass exploring operational rigor and structured corporate problem-solving, welcoming learners across every stream." },
+  { id: 8, title: "Leader Talk: HR Lead, Volvo India", cat: "Leader Talks", src: "/gallery/volvo_talk.png", desc: "Deep dive into recruitment psychology, resume casing reviews, and building corporate communication value." },
+  { id: 9, title: "Leader Talk: VP, Paytm", cat: "Leader Talks", src: "/gallery/paytm_talk.png", desc: "Tech operations, scaling customer products, and starting up as early-stage Gen-Z builders." },
+  { id: 10, title: "Leader Talk: Darpan Vashishtha", cat: "Leader Talks", src: "/gallery/darpan_talk.png", desc: "Corporate career blueprints, imposter syndrome elimination, and structured personal branding strategies." },
+  { id: 11, title: "Leader Talk: VP, Bain & Company", cat: "Leader Talks", src: "/gallery/bain_talk.png", desc: "Case interview frameworks, casing essentials, and operations mastery from a top-tier consulting leader." },
+  { id: 12, title: "Intense Speaking Battle", cat: "Debates & Battles", src: "/gallery/speaking_battle_intense.png", desc: "A high-energy impromptu debating tournament designed to help students eliminate speaking anxiety." },
+  { id: 13, title: "Weekly Speaking Battle", cat: "Debates & Battles", src: "/gallery/speaking_battle.png", desc: "Weekend active showcases where builders practice impromptu debates under Mrs. Shweta Shukla's coaching." },
+  { id: 14, title: "The Orator's Arena Tournament", cat: "Debates & Battles", src: "/gallery/orators_arena.png", desc: "Public speaking battles structured with dynamic topics and peer-evaluated scoring feedback." },
+  { id: 15, title: "Turncoat Debate Challenge", cat: "Debates & Battles", src: "/gallery/turncoat.png", desc: "Impromptu turncoat round practice to boost mental agility and conquer stage fear in 3 days." },
+  { id: 16, title: "Hustle & Market Masterclass", cat: "Workshops & Meetups", src: "/gallery/hustle_market.png", desc: "Interactive marketing strategies, brand cases, and collaborative startup ideation check sheets." },
+  { id: 17, title: "CV Review & Mock Interviews", cat: "Workshops & Meetups", src: "/gallery/cv_review.png", desc: "One-on-one resume feedback directories and casing nutrients to unlock top-tier jobs." },
+  { id: 18, title: "Professional Meetup Bangalore", cat: "Workshops & Meetups", src: "/gallery/meetup_bangalore.png", desc: "Offline city networking mixer bringing students and professionals from every academic and career stream together in Bangalore." },
+  { id: 19, title: "StartUp to ScaleUp: Satya Mehta", cat: "Workshops & Meetups", src: "/gallery/startup_scaleup.png", desc: "Founding operations checklists, minimum viable products, and pitch frameworks for early-stage builders." },
 ];
 
 export const IMMERSION = {
